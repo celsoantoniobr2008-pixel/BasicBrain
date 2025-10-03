@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BasicBrain - Plataforma de Educação Cidadã</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #005bbb;
+            --primary-dark: #004080;
+            --secondary: #ff6b00;
+            --dark: #002f6c;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Splash Screen */
+        .splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            color: white;
+        }
+
+        .splash-logo {
+            width: 200px;
+            height: 200px;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .splash-logo img {
+            max-width: 150px;
+            max-height: 150px;
+        }
+
+        .splash-sponsors {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .splash-sponsors img {
+            max-width: 100px;
+            max-height: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .splash-sponsors img:nth-child(1) { animation-delay: 1s; }
+        .splash-sponsors img:nth-child(2) { animation-delay: 1.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--primary);
+            background: var(--light);
+            border-bottom-color: var(--secondary);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: var(--dark);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(0, 91, 187, 0.15);
+        }
+
+        .course-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .course-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            min-height: 60px;
+        }
+
+        .course-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .course-features li {
+            padding: 5px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .course-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 91, 187, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #e55a00 100%);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Module System */
+        .module-system {
+            margin-top: 40px;
+        }
+
+        .module {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .module-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .module-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .module-content {
+            display: none;
+            padding-top: 15px;
+        }
+
+        .module-content.active {
+            display: block;
+        }
+
+        .video-upload {
+            background: var(--white);
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .video-upload:hover {
+            border-color: var(--primary);
+            background: #f8fbff;
+        }
+
+        .video-upload i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .video-upload p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .video-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .video-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .video-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+
+        .video-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .video-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Calculator */
+        .calculator {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .calculator h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .calc-result {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            display: none;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 91, 187, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #001a3d 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .sponsor-logos img {
+            height: 60px;
+            width: auto;
+            max-width: 150px;
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+            transition: var(--transition);
+        }
+
+        .sponsor-logos img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .nav-item {
+                text-align: center;
+                border-bottom: 1px solid #e9ecef;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 25px 20px;
+            }
+
+            .sponsor-logos {
+                gap: 20px;
+            }
+
+            .sponsor-logos img {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash" id="splash">
+        <div class="splash-logo">
+            <img src="https://i.ibb.co/gL77qRgp/IMG-20251001-WA0065-removebg-preview.png" alt="BasicBrain Logo">
+        </div>
+        <h2 style="margin-bottom: 20px; font-size: 2.5rem;">BasicBrain</h2>
+        <p style="opacity: 0.9; margin-bottom: 30px;">Plataforma de Educação Cidadã</p>
+        
+        <div class="splash-sponsors">
+            <img src="https://i.ibb.co/vxY3JSP0/brasil-governo-federal-logo-vector-free-11574153412ijd7l5mbqe.png" alt="Governo Federal">
+            <img src="https://i.ibb.co/QvSMrr43/png-transparent-caixa-economica-federal-hd-logo.png" alt="Caixa Econômica Federal">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/gL77qRgp/IMG-20251001-WA0065-removebg-preview.png" alt="BasicBrain">
+                <div class="logo-text">
+                    <h1>BasicBrain</h1>
+                    <p>Educação Cidadã e Prática</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <a href="mailto:basicbrain.contatto@gmail.com">
+                    <i class="fas fa-envelope"></i>basicbrain.contatto@gmail.com
+                </a>
+                <a href="#consultoria">
+                    <i class="fas fa-headset"></i>Suporte Online
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-item active" onclick="showSection('cursos')">
+                <i class="fas fa-graduation-cap"></i> Cursos
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('consultoria')">
+                <i class="fas fa-comments"></i> Consultoria
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('calculadora')">
+                <i class="fas fa-calculator"></i> Calculadoras
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('ead')">
+                <i class="fas fa-video"></i> Aulas EAD
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('conduta')">
+                <i class="fas fa-file-contract"></i> Código de Conduta
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Cursos Section -->
+        <section id="cursos" class="section active">
+            <h2>Cursos para a Vida Real</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                Conhecimentos essenciais que todo cidadão precisa dominar
+            </p>
+            
+            <div class="course-grid">
+                <!-- Curso 1 -->
+                <div class="course-card">
+                    <div class="course-icon">💰</div>
+                    <span class="badge">Mais Procurado</span>
+                    <h3>Impostos e Tributação</h3>
+                    <p>Domine a declaração do IRPF e entendimento dos tributos</p>
+                    <ul class="course-features">
+                        <li>IRPF passo a passo</li>
+                        <li>Impostos sobre consumo</li>
+                        <li>Direitos do contribuinte</li>
+                        <li>Restituição do IR</li>
+                    </ul>
+                    <button class="btn" onclick="showSection('ead')">Ver Módulos</button>
+                </div>
+                
+                <!-- Curso 2 -->
+                <div class="course-card">
+                    <div class="course-icon">⚖️</div>
+                    <h3>Direitos do Cidadão</h3>
+                    <p>Conheça e exerça seus direitos fundamentais</p>
+                    <ul class="course-features">
+                        <li>Direitos constitucionais</li>
+                        <li>Lei do consumidor</li>
+                        <li>Direitos trabalhistas</li>
+                        <li>Como fazer reclamações</li>
+                    </ul>
+                    <button class="btn" onclick="showSection('ead')">Ver Módulos</button>
+                </div>
+                
+                <!-- Curso 3 -->
+                <div class="course-card">
+                    <div class="course-icon">🏛️</div>
+                    <h3>Políticas Públicas</h3>
+                    <p>Compreenda e participe das decisões governamentais</p>
+                    <ul class="course-features">
+                        <li>Funcionamento do Estado</li>
+                         <li>Orçamento público</li>
+                        <li>Participação social</li>
+                        <li>Controle social</li>
+                    </ul>
+                    <button class="btn" onclick="showSection('ead')">Ver Módulos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aulas EAD Section -->
+        <section id="ead" class="section">
+            <h2>Aulas EAD - Educação a Distância</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                Conteúdo modular com vídeos, materiais e exercícios
+            </p>
+
+            <div class="module-system">
+                <!-- Módulo 1 -->
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule('mod1')">
+                        <div class="module-title">
+                            <i class="fas fa-play-circle"></i> Módulo 1: Impostos e Tributação
+                        </div>
+                        <button class="module-toggle">▼</button>
+                    </div>
+                    <div class="module-content" id="mod1">
+                        <div class="video-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Upload de Video Aula</h4>
+                            <p>Arraste o arquivo de video ou clique para selecionar</p>
+                            <input type="file" accept="video/*" class="btn btn-outline">
+                        </div>
+                        
+                        <div class="video-list">
+                            <div class="video-item">
+                                <i class="fas fa-play-circle"></i>
+                                <div class="video-info">
+                                    <h4>Aula 1: O que são Impostos?</h4>
+                                    <p>Duração: 15min | Data: 01/2025</p>
+                                </div>
+                            </div>
+                            <div class="video-item">
+                                <i class="fas fa-play-circle"></i>
+                                <div class="video-info">
+                                    <h4>Aula 2: Tipos de Tributos</h4>
+                                    <p>Duração: 20min | Data: 01/2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="module">
+                    <div class="module-header" onclick="toggleModule('mod2')">
+                        <div class="module-title">
+                            <i class="fas fa-play-circle"></i> Módulo 2: Direitos do Cidadão
+                        </div>
+                        <button class="module-toggle">▼</button>
+                    </div>
+                    <div class="module-content" id="mod2">
+                        <div class="video-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Upload de Video Aula</h4>
+                            <p>Arraste o arquivo de video ou clique para selecionar</p>
+                            <input type="file" accept="video/*" class="btn btn-outline">
+                        </div>
+                        
+                        <div class="video-list">
+                            <div class="video-item">
+                                <i class="fas fa-play-circle"></i>
+                                <div class="video-info">
+                                    <h4>Aula 1: Direitos Fundamentais</h4>
+                                    <p>Duração: 18min | Data: 01/2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadoras Section -->
+        <section id="calculadora" class="section">
+            <h2>Calculadoras Práticas</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                Ferramentas úteis para o dia a dia
+            </p>
+
+            <div class="calculator">
+                <h3>Calculadora de IRPF</h3>
+                <div class="form-group">
+                    <label for="salario">Renda Mensal Bruta (R$):</label>
+                    <input type="number" id="salario" class="form-control" placeholder="Ex: 3000">
+                </div>
+                <div class="form-group">
+                    <label for="dependentes">Número de Dependentes:</label>
+                    <input type="number" id="dependentes" class="form-control" placeholder="Ex: 2">
+                </div>
+                <button class="btn" onclick="calcularIRPF()">Calcular IRPF</button>
+                <div class="calc-result" id="resultadoIRPF"></div>
+            </div>
+
+            <div class="calculator">
+                <h3>Simulador de Orçamento Doméstico</h3>
+                <div class="form-group">
+                    <label for="rendaFamiliar">Renda Familiar Mensal (R$):</label>
+                    <input type="number" id="rendaFamiliar" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="gastosFixos">Gastos Fixos Mensais (R$):</label>
+                    <input type="number" id="gastosFixos" class="form-control">
+                </div>
+                <button class="btn" onclick="calcularOrcamento()">Simular Orçamento</button>
+                <div class="calc-result" id="resultadoOrcamento"></div>
+            </div>
+        </section>
+
+        <!-- Consultoria Section -->
+        <section id="consultoria" class="section">
+            <h2>Consultoria & Suporte</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 30px;">
+                Tire suas dúvidas sobre direitos, deveres e cursos
+            </p>
+            
+            <form style="max-width: 600px; margin: 0 auto;" onsubmit="enviarConsulta(event)">
+                <div class="form-group">
+                    <label for="nome">Seu Nome:</label>
+                    <input type="text" class="form-control" id="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailConsulta">Seu Email:</label>
+                    <input type="email" class="form-control" id="emailConsulta" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Assunto:</label>
+                    <select class="form-control" id="tipo" required>
+                        <option value="">Selecione o assunto</option>
+                        <option value="impostos">Impostos e Tributos</option>
+                        <option value="direitos">Direitos do Cidadão</option>
+                        <option value="saude">Saúde Pública</option>
+                        <option value="educacao">Educação</option>
+                        <option value="cursos">Dúvida sobre Cursos</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Sua Dúvida ou Mensagem:</label>
+                    <textarea class="form-control" id="mensagem" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Enviar Consulta
+                </button>
+            </form>
+        </section>
+
+        <!-- Conduta Section -->
+        <section id="conduta" class="section">
+            <h2>Código de Conduta e Ética</h2>
+            
+            <div style="background: var(--light); padding: 30px; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Nossos Princípios Fundamentais</h3>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">🤝 Respeito e Diversidade</h4>
+                        <p>Valorizamos o respeito mútuo, a diversidade e a inclusão em todas as relações.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">🎯 Educação para a Cidadania</h4>
+                        <p>Nosso objetivo é formar cidadãos conscientes de seus direitos e deveres.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">🔒 Transparência e Ética</h4>
+                        <p>Agimos com total transparência e compromisso ético em todas as ações.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" onclick="baixarCodigoConduta()">
+                    <i class="fas fa-download"></i> Baixar Código de Conduta Completo
+                </button>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 0.9rem;">
+                    Documento completo com todos os artigos e disposições
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 20px;">Realização e Apoio</h3>
+            
+            <div class="sponsor-logos">
+                <img src="https://i.ibb.co/vxY3JSP0/brasil-governo-federal-logo-vector-free-11574153412ijd7l5mbqe.png" alt="Governo Federal">
+                <img src="https://i.ibb.co/QvSMrr43/png-transparent-caixa-economica-federal-hd-logo.png" alt="Caixa Econômica Federal">
+            </div>
+            
+            <div class="footer-links">
+                <a href="mailto:basicbrain.contatto@gmail.com">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="#consultoria">
+                    <i class="fas fa-headset"></i> Suporte
+                </a>
+                <a href="#conduta">
+                    <i class="fas fa-file-contract"></i> Código de Conduta
+                </a>
+                <a href="#cursos">
+                    <i class="fas fa-graduation-cap"></i> Cursos
+                </a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 BasicBrain - Educação Cidadã para Todos</p>
+                <p style="margin-top: 5px; font-size: 0.9rem;">basicbrain.contatto@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Splash Screen - CORRIGIDO
+        document.addEventListener('DOMContentLoaded', function() {
+            const splash = document.getElementById('splash');
+            
+            // Garante que a splash some após 4 segundos
+            setTimeout(() => {
+                if (splash) {
+                    splash.style.display = 'none';
+                    // Garante que a seção de cursos fique visível
+                    document.getElementById('cursos').classList.add('active');
+                }
+            }, 4000);
+
+            // Também permite clicar para sair mais rápido
+            splash.addEventListener('click', function() {
+                this.style.display = 'none';
+                document.getElementById('cursos').classList.add('active');
+            });
+        });
+
+        // Navigation and Sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+        }
+
+        // Module Toggle
+        function toggleModule(moduleId) {
+            const module = document.getElementById(moduleId);
+            module.classList.toggle('active');
+            
+            const toggleBtn = module.previousElementSibling.querySelector('.module-toggle');
+            toggleBtn.textContent = module.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // IRPF Calculator
+        function calcularIRPF() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            const dependentes = parseInt(document.getElementById('dependentes').value) || 0;
+            
+            const deducaoDependente = 189.59 * dependentes;
+            const baseCalculo = Math.max(0, salario - deducaoDependente);
+            
+            let imposto = 0;
+            if (baseCalculo > 4664.68) {
+                imposto = (baseCalculo - 4664.68) * 0.275 + 413.43;
+            } else if (baseCalculo > 3751.06) {
+                imposto = (baseCalculo - 3751.06) * 0.225 + 207.86;
+            } else if (baseCalculo > 2826.66) {
+                imposto = (baseCalculo - 2826.66) * 0.15 + 69.20;
+            } else if (baseCalculo > 2259.21) {
+                imposto = (baseCalculo - 2259.21) * 0.075;
+            }
+            
+            const resultado = document.getElementById('resultadoIRPF');
+            resultado.innerHTML = `
+                <h4>Resultado do Cálculo:</h4>
+                <p>Base de Cálculo: R$ ${baseCalculo.toFixed(2)}</p>
+                <p>Imposto Devido: R$ ${imposto.toFixed(2)}</p>
+                <p>Alíquota Efetiva: ${((imposto / salario) * 100).toFixed(1)}%</p>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Budget Calculator
+        function calcularOrcamento() {
+            const renda = parseFloat(document.getElementById('rendaFamiliar').value) || 0;
+            const gastos = parseFloat(document.getElementById('gastosFixos').value) || 0;
+            
+            const saldo = renda - gastos;
+            const percentualGastos = renda > 0 ? (gastos / renda) * 100 : 0;
+            
+            let recomendacao = '';
+            if (percentualGastos > 80) {
+                recomendacao = '⚠️ Atenção! Seus gastos estão muito altos. Considere reduzir despesas.';
+            } else if (percentualGastos > 60) {
+                recomendacao = '💡 Seus gastos estão dentro do limite, mas há espaço para economia.';
+            } else {
+                recomendacao = '✅ Ótimo! Seus gastos estão controlados. Considere investir o excedente.';
+            }
+            
+            const resultado = document.getElementById('resultadoOrcamento');
+            resultado.innerHTML = `
+                <h4>Análise do Orçamento:</h4>
+                <p>Saldo Mensal: R$ ${saldo.toFixed(2)}</p>
+                <p>Gastos em relação à renda: ${percentualGastos.toFixed(1)}%</p>
+                <p><strong>${recomendacao}</strong></p>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Contact Form
+        function enviarConsulta(event) {
+            event.preventDefault();
+            alert('📧 Consulta enviada com sucesso! Entraremos em contato em até 24h.');
+            event.target.reset();
+        }
+
+        // Download Code of Conduct
+        function baixarCodigoConduta() {
+            alert('📄 Iniciando download do Código de Conduta Completo...');
+            // Aqui viria o código para gerar/download do PDF
+        }
+
+        // Interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to course cards
+            const courseCards = document.querySelectorAll('.course-card');
+            courseCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // File upload preview
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        alert(`✅ Arquivo "${this.files[0].name}" selecionado para upload!`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
